@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cinematic Noir - Explore trending, top-rated, and personalized movies. Integrated search suggestions, voice transcription, and detailed trailers.">
+  <title>Movies Bro | Premium Movie Hub</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Material Symbols Outlined Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       NAVBAR SECTION
+       ========================================================================== -->
+  <nav class="navbar glass-effect">
+    <div class="container navbar-container">
+      <!-- Logo -->
+      <a href="#" class="navbar-logo" id="navbar-logo">
+        <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">movie</span>
+        <span>Movies Bro</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="navbar-links">
+        <li><a href="#" id="nav-home" class="navbar-link active" data-tab="home">Home</a></li>
+        <li><a href="#" id="nav-trending" class="navbar-link" data-tab="trending">Trending</a></li>
+        <li><a href="#" id="nav-favorites" class="navbar-link" data-tab="favorites">Favorites</a></li>
+        <li><a href="#" id="nav-about" class="navbar-link" data-tab="about">About</a></li>
+      </ul>
+
+      <!-- Navbar Actions -->
+      <div class="navbar-actions">
+        <!-- Search bar with voice + suggestions -->
+        <div class="search-wrapper">
+          <span class="material-symbols-outlined search-icon">search</span>
+          <input type="text" id="search-input" class="search-input" placeholder="Search films..." autocomplete="off">
+          <button id="voice-search-btn" class="voice-search-btn" title="Voice Search">
+            <span class="material-symbols-outlined">mic</span>
+          </button>
+          
+          <!-- Autocomplete suggestions dropdown -->
+          <div id="suggestions-box" class="suggestions-box glass-effect"></div>
+        </div>
+
+        <!-- Watchlist Navigation Trigger -->
+        <button id="watchlist-nav-btn" class="nav-btn" title="View Watchlist">
+          <span class="material-symbols-outlined">bookmark</span>
+        </button>
+
+        <!-- API Settings Toggle -->
+        <button id="settings-btn" class="nav-btn" title="API Settings">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="nav-btn" title="Toggle Theme">
+          <span class="material-symbols-outlined">light_mode</span>
+        </button>
+
+        <!-- Profile / Login -->
+        <button id="profile-btn" class="nav-profile-btn" title="Mock Account">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh64CVenEAk-EEmxtLc5L7rO17-0C0WzhpEjRUA4MihFmZV188Uroj3Tw6_wuAcO-HurDZn3aEaFaa5FU6f7tE9M5G1y6uiB-bCZzwgoH3eXKmY8-uM79Z2RNpRo7-WZ0Jwj-nRDRMvnVQB7goccYjLLy5CUH6zedvalJI3x5VTygNivC9_AXql_8j1ANF-38c_VjhvoGGiKo40Dm8jDz8oZ5LXNocPAkMCP7_tVBstP0dhmZnTewh2SVOntRhB84fvHuQPVsughU" alt="Profile Avatar">
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==========================================================================
+         HERO SHOWCASE SECTION
+         ========================================================================== -->
+    <section id="hero-section" class="hero">
+      <div id="hero-backdrop" class="hero-backdrop"></div>
+      <div class="hero-overlay"></div>
+      
+      <div class="container hero-content">
+        <div class="hero-details">
+          <div class="hero-badge-row">
+            <span id="hero-genre-badge" class="badge">Featured</span>
+            <span class="hero-meta" id="hero-meta">2024 • Sci-Fi Thriller</span>
+          </div>
+          <h1 class="hero-title" id="hero-title">Neon Horizon</h1>
+          
+          <div class="hero-rating">
+            <div class="rating-item">
+              <span class="material-symbols-outlined rating-star" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span id="hero-rating-star">8.9</span>
+              <span style="font-size:0.8rem;color:var(--secondary-text)">IMDb</span>
+            </div>
+            <div class="rating-item">
+              <span class="material-symbols-outlined rating-heart" style="font-variation-settings: 'FILL' 1;">favorite</span>
+              <span id="hero-rating-heart">94%</span>
+              <span style="font-size:0.8rem;color:var(--secondary-text)">Tomatoes</span>
+            </div>
+          </div>
+
+          <p class="hero-plot" id="hero-plot">
+            In a decaying megacity where memories can be bought and sold, a disillusioned detective discovers a fragment of his own forgotten past hidden within a high-stakes conspiracy.
+          </p>
+
+          <div class="hero-actions">
+            <button id="hero-play-btn" class="btn btn-primary">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              Play Trailer
+            </button>
+            <button id="hero-watchlist-btn" class="btn btn-secondary">
+              <span class="material-symbols-outlined">add</span>
+              Add to Watchlist
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         MAIN WORKSPACE SECTION
+         ========================================================================== -->
+    <section class="container" style="padding-top: 40px;">
+      
+      <!-- Toolbar Controls (Filters, Sorting) -->
+      <div id="controls-bar" class="controls-bar">
+        <div>
+          <h2 id="grid-title" class="section-title" style="margin-bottom: 0;">Popular Movies</h2>
+        </div>
+        <div class="controls-filters">
+          <!-- Genre Dropdown -->
+          <select id="genre-filter" class="select-custom">
+            <option value="">All Genres</option>
+          </select>
+          
+          <!-- Sorting Selection -->
+          <select id="sort-select" class="select-custom">
+            <option value="popularity">Sort by: Popularity</option>
+            <option value="rating">Sort by: High Rating</option>
+            <option value="year">Sort by: Release Year</option>
+          </select>
+
+          <!-- API Status Badge -->
+          <div id="live-badge" class="btn-icon-label" style="font-size: 0.8rem;">
+            <span class="material-symbols-outlined text-xs">cloud_off</span> Sandbox Mode
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filter Chips -->
+      <div id="active-filters" class="active-filters"></div>
+
+      <!-- Dynamic Movie Grid -->
+      <div id="movie-grid" class="movie-grid">
+        <!-- Injected via script.js -->
+      </div>
+
+      <!-- Spinner Loader -->
+      <div id="spinner" class="spinner"></div>
+
+      <!-- Load More Pagination Panel -->
+      <div id="pagination-container" class="pagination-container">
+        <button id="load-more-btn" class="load-more-btn">Load More Results</button>
+      </div>
+
+      <!-- About Page Block -->
+      <section id="about-section" class="about-section">
+        <h2>About Movies Bro</h2>
+        <p>
+          Welcome to <strong>Movies Bro</strong>, your premium, hand-crafted cinematic portal. We specialize in bringing visual excellence and modern interactivity together, inspired by world-class streaming platforms.
+        </p>
+        <div class="about-card">
+          <h3 style="margin-bottom:12px;color:#fff">Key Architecture Features:</h3>
+          <ul style="padding-left:20px;display:flex;flex-direction:column;gap:8px">
+            <li><strong>Live API Sync:</strong> Seamless integration with The Movie Database (TMDb) for live global movie indexing, trailers, review collection, and cast structures.</li>
+            <li><strong>Offline Sandbox Sandbox:</strong> Built-in pre-populated mock database that runs immediately without API configuration keys.</li>
+            <li><strong>Intelligent Search:</strong> Debounced query autocomplete suggestions and fully integrated microphone Voice Search powered by the browser Web Speech API.</li>
+            <li><strong>Cinematic Noir styling:</strong> High contrast layouts, OLED black screens, glassmorphic floating plates, hover scales, and responsive columns.</li>
+          </ul>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       DETAILS DIALOG OVERLAY (MODAL)
+       ========================================================================== -->
+  <div id="details-modal" class="modal-backdrop">
+    <div class="modal-container">
+      <button id="modal-close-btn" class="modal-close-btn" title="Close Details">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      
+      <!-- Backdrop Visual Panel -->
+      <div id="modal-backdrop-image" class="modal-backdrop-image-wrap">
+        <div class="modal-backdrop-overlay"></div>
+        <div class="modal-header-content">
+          <!-- Poster -->
+          <div class="modal-poster-wrap">
+            <img id="modal-poster" src="" alt="Movie Poster" class="modal-poster">
+          </div>
+          <!-- Title & Basic Info -->
+          <div class="modal-title-info">
+            <h2 id="modal-title" class="modal-title">Neon Horizon</h2>
+            <div class="modal-meta-row">
+              <span id="modal-meta-year">2024</span>
+              <span id="modal-meta-runtime">135m</span>
+              <span id="modal-meta-rating">
+                <span class="material-symbols-outlined text-sm text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+                8.9/10
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Body Columns -->
+      <div class="modal-body">
+        <div class="modal-overview">
+          <h3>Synopsis</h3>
+          <p id="modal-plot">Plot summary loading...</p>
+          
+          <h3>Official Trailer</h3>
+          <div id="trailer-container" class="trailer-container">
+            <!-- Injected YT Iframe -->
+          </div>
+        </div>
+        
+        <div class="modal-sidebar">
+          <div class="modal-sidebar-info">
+            <div class="info-group">
+              <span class="info-label">Genres</span>
+              <div id="modal-genres" class="genre-badges">
+                <!-- Badges -->
+              </div>
+            </div>
+            
+            <div class="info-group">
+              <span class="info-label">Key Cast</span>
+              <div id="modal-cast" style="display:flex;flex-direction:column;gap:10px">
+                <!-- Cast members -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Reviews Grid Section -->
+        <div class="modal-reviews-section">
+          <h3>Top Reviews</h3>
+          <div id="modal-reviews" class="reviews-grid">
+            <!-- User Reviews -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SETTINGS MODAL (API Key Setup)
+       ========================================================================== -->
+  <div id="settings-modal" class="settings-modal">
+    <div class="compact-modal-container">
+      <h3 class="compact-modal-title">API Settings</h3>
+      <p style="font-size:0.85rem;color:var(--secondary-text);margin-bottom:20px leading-relaxed">
+        Movies Bro runs in Sandbox Mode by default. Insert your custom TMDb (TheMovieDB) API Key below to unlock live search database lookups, real-time ratings, and global trailers.
+      </p>
+      
+      <form id="settings-form">
+        <div class="form-group">
+          <label for="tmdb-key-input" class="form-label">TMDb API Key (v3)</label>
+          <input type="text" id="tmdb-key-input" class="form-input" placeholder="Paste your API key here..." autocomplete="off">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-full">Save Changes</button>
+          <button type="button" id="settings-cancel" class="btn btn-secondary btn-full">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       AUTHENTICATION MODAL (Mock Login)
+       ========================================================================== -->
+  <div id="auth-modal" class="auth-modal">
+    <div class="compact-modal-container">
+      <h3 class="compact-modal-title">Sign In</h3>
+      <p style="font-size:0.85rem;color:var(--secondary-text);margin-bottom:20px">
+        Sign in with a mock profile to enable user personalization features, watchlist syncing, and custom rating highlights.
+      </p>
+      
+      <form id="auth-form">
+        <div class="form-group">
+          <label for="username-input" class="form-label">Profile Username</label>
+          <input type="text" id="username-input" class="form-input" placeholder="e.g. CinemaLover" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+          <button type="button" id="auth-cancel" class="btn btn-secondary btn-full">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FOOTER SECTION
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-info">
+        <span class="footer-logo">Movies Bro</span>
+        <p class="footer-copyright">© 2026 Movies Bro. Crafted with premium Cinematic Noir styling.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+        <li><a href="#" class="footer-link">Terms of Service</a></li>
+        <li><a href="#" class="footer-link" id="footer-settings-link">API Configuration</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

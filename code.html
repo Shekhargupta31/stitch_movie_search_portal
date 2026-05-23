@@ -1,0 +1,450 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#131313",
+            "on-secondary": "#2a303d",
+            "outline": "#af8782",
+            "on-secondary-fixed": "#161c28",
+            "on-primary-fixed": "#410001",
+            "primary-fixed-dim": "#ffb4aa",
+            "secondary": "#c1c6d7",
+            "tertiary-container": "#007d99",
+            "inverse-surface": "#e5e2e1",
+            "on-tertiary-fixed": "#001f28",
+            "on-tertiary-container": "#f2fbff",
+            "inverse-on-surface": "#313030",
+            "error": "#ffb4ab",
+            "tertiary-fixed": "#b6ebff",
+            "surface-dim": "#131313",
+            "surface": "#131313",
+            "on-primary-container": "#fff7f6",
+            "primary": "#ffb4aa",
+            "on-background": "#e5e2e1",
+            "on-surface-variant": "#e9bcb6",
+            "surface-container-highest": "#353534",
+            "secondary-container": "#434957",
+            "on-surface": "#e5e2e1",
+            "outline-variant": "#5e3f3b",
+            "tertiary": "#47d6ff",
+            "error-container": "#93000a",
+            "surface-container": "#201f1f",
+            "surface-bright": "#3a3939",
+            "surface-container-low": "#1c1b1b",
+            "inverse-primary": "#c0000c",
+            "secondary-fixed": "#dde2f3",
+            "surface-variant": "#353534",
+            "on-primary": "#690003",
+            "surface-tint": "#ffb4aa",
+            "on-secondary-container": "#b3b8c9",
+            "surface-container-lowest": "#0e0e0e",
+            "on-tertiary": "#003543",
+            "on-secondary-fixed-variant": "#414754",
+            "on-primary-fixed-variant": "#930007",
+            "secondary-fixed-dim": "#c1c6d7",
+            "primary-container": "#e50914",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#47d6ff",
+            "primary-fixed": "#ffdad5",
+            "on-tertiary-fixed-variant": "#004e60",
+            "surface-container-high": "#2a2a2a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-margin-desktop": "64px",
+            "gutter": "24px",
+            "container-margin-mobile": "20px",
+            "section-gap": "80px",
+            "base": "8px"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-sm": ["Sora"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Sora"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Sora"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Sora"],
+            "display-lg": ["Sora"]
+          },
+          "fontSize": {
+            "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+            "display-lg-mobile": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+            "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+            "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .glass-effect {
+      background: rgba(26, 26, 26, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hero-gradient {
+      background: linear-gradient(to bottom, rgba(19, 19, 19, 0) 0%, rgba(19, 19, 19, 0.8) 60%, rgba(19, 19, 19, 1) 100%);
+    }
+    .rim-light {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      background-color: #0F0F0F;
+    }
+  </style>
+</head>
+<body class="text-on-surface selection:bg-primary-container selection:text-white">
+<!-- Navigation Shell (TopNavBar) -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-sm">
+<div class="flex items-center justify-between px-container-margin-desktop py-4 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-12">
+<span class="font-headline-lg text-headline-lg font-bold text-primary-container">Movies Bro</span>
+<div class="hidden md:flex gap-8">
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Trending</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Top Rated</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md text-label-md" href="#">Genres</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-lg">search</span>
+<input class="bg-surface-container border-none rounded-full pl-10 pr-4 py-2 w-64 focus:ring-1 focus:ring-tertiary transition-all outline-none font-body-md text-body-md" placeholder="Search films..." type="text">
+</div>
+<button class="material-symbols-outlined text-secondary hover:bg-white/5 p-2 rounded-full transition-all">notifications</button>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-transform">Watchlist</button>
+<img alt="User Profile" class="w-10 h-10 rounded-full border border-white/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAh64CVenEAk-EEmxtLc5L7rO17-0C0WzhpEjRUA4MihFmZV188Uroj3Tw6_wuAcO-HurDZn3aEaFaa5FU6f7tE9M5G1y6uiB-bCZzwgoH3eXKmY8-uM79Z2RNpRo7-WZ0Jwj-nRDRMvnVQB7goccYjLLy5CUH6zedvalJI3x5VTygNivC9_AXql_8j1ANF-38c_VjhvoGGiKo40Dm8jDz8oZ5LXNocPAkMCP7_tVBstP0dhmZnTewh2SVOntRhB84fvHuQPVsughU">
+</div>
+</div>
+</nav>
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section class="relative h-[870px] w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A cinematic wide shot of a futuristic neon-drenched cityscape at night, featuring towering skyscrapers with holographic advertisements and flying vehicles. The mood is moody and atmospheric with deep blues and vibrant reds illuminating the haze. The lighting is high-contrast and dramatic, capturing the essence of a premium cyberpunk film still in the CineCurate visual style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA7Ds9nnj8Vnh6oe0oM3PCgjBh3Y2AZn9z-fi9XoCtMNoCNAJUY5KbcL80FSdAp5eKtH4I0KtwvqAh15VcSNyvrXGWfuDo8shlD3g6PmuiZ5K8axDoxVg35sHt4sYcZpp9GO3veulVxKC4hAxFpw79Wbyv-n3XlCnU3NHkT59r7UupUyQ6TStemId_CffDtj6OMdpfy4hi58KR9bz-vwAR2shPsI_iVstmz6zRuKmr822obs11xCjvuR4ffPFF7xulvr9BrU1NWbnk')">
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative h-full max-w-[1440px] mx-auto px-container-margin-desktop flex items-end pb-12">
+<div class="flex flex-col md:flex-row gap-12 items-end w-full">
+<!-- Poster -->
+<div class="hidden md:block w-72 shrink-0 rounded-xl overflow-hidden shadow-2xl rim-light transform hover:scale-105 transition-transform duration-500">
+<img alt="Movie Poster" class="w-full h-auto" data-alt="A professional film poster featuring a solitary figure walking toward a blinding white light at the end of a dark, industrial corridor. The typography is bold and modern, accented with deep charcoal and action red tones. The lighting creates a sharp rim-light effect around the protagonist, embodying a sleek and professional cinema curation aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH0vglSD1L8oRN0sO0qtdv1Xns5jp_Pf53aS6EJAZT79GVe2JPY5-pTLaFC1ycuZoYU2jyPXiMND2aUzC4CUpk13czYJwuZg7O1ow_bE4-zloyenKnInhVHNX33GWyeSzNq7Ix3n7FU7GWu78S-S1Z4g26S2T5ouzjPrCQyUFLtc67l5z2T5QrK4rZ_Jw-nPSPzleSkEoSUqS6E4qdMmJ9XNKbbPZPRHVYdBWDT_wSKdd7mpqRH7Z0N5iSzeWNrt3bK1RaBvO4oU0">
+</div>
+<!-- Movie Info -->
+<div class="flex-1 pb-4">
+<div class="flex items-center gap-4 mb-4">
+<span class="bg-primary-container/20 text-primary-fixed-dim border border-primary/20 px-3 py-1 rounded font-label-sm text-label-sm">Sci-Fi Thriller</span>
+<span class="text-secondary font-label-md text-label-md">2024</span>
+<span class="text-secondary font-label-md text-label-md">2h 15m</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-white mb-4 tracking-tighter">Neon Horizon</h1>
+<div class="flex items-center gap-8 mb-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-headline-sm text-headline-sm text-white">8.9</span>
+<span class="text-secondary font-label-sm text-label-sm">IMDb</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-headline-sm text-headline-sm text-white">94%</span>
+<span class="text-secondary font-label-sm text-label-sm">Rotten Tomatoes</span>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed mb-8">
+              In a decaying megacity where memories can be bought and sold, a disillusioned detective discovers a fragment of his own forgotten past hidden within a high-stakes conspiracy. As the lines between artificial reality and truth blur, he must navigate a labyrinth of corporate espionage and technological betrayal to reclaim his identity before it's erased forever.
+            </p>
+<div class="flex gap-4">
+<button class="bg-primary-container hover:bg-red-700 text-white px-8 py-4 rounded-lg font-label-md text-label-md flex items-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                Play Trailer
+              </button>
+<button class="glass-effect hover:bg-white/10 text-white px-8 py-4 rounded-lg font-label-md text-label-md flex items-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span>
+                Add to Watchlist
+              </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Cast & Crew -->
+<section class="max-w-[1440px] mx-auto px-container-margin-desktop py-section-gap">
+<h2 class="font-headline-lg text-headline-lg text-white mb-10 border-l-4 border-primary-container pl-6">Cast &amp; Crew</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+<!-- Cast Member -->
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-transparent group-hover:border-primary-container transition-all duration-300 ring-offset-4 ring-offset-background group-hover:ring-2 ring-primary-container/20">
+<img alt="Elena Vance" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX_9Gg8tDUfx0PqGsqyiP1YUvklC41CSBAZtewKutx37f4g1P_xALqdnHYGCVbFeHuGfyPH0AfF2AxP3OQ-aFIO9FkOcO713h-v5sfwU-lpP3keIOkQbY2U5uIUCAPg2tE3fjeRXmZxWgq08ASx47QYtiKk7yLz0zAsWJeDQ54rtbxCj4QmXZpt-4MXuq_535YQWJQrKPAu563jtZCwOuEtAevA5oGZ3dePziYpwZXR4eL-bBxz1-RiMxoOEnX7GTHyeUZKfWn_tc">
+</div>
+<span class="font-label-md text-label-md text-white">Elena Vance</span>
+<span class="font-label-sm text-label-sm text-secondary">Aria Sterling</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-transparent group-hover:border-primary-container transition-all duration-300 ring-offset-4 ring-offset-background group-hover:ring-2 ring-primary-container/20">
+<img alt="Marcus Chen" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdvDhVPYoNTn3x-3QLlfCj1vRBAZVJuo3PueyRG_jeBdzpuKo_0fpBKtZ8qvjurXHIIoYiW8fbRZ3io1TqQK81IfkaXAksiPlqylekYMwcxqcKNjle3rM3mEKIHYCn7KCcYRxgwAsfvU_ClpLsTLhzX-_XmCaonu1U2tSuLQHDdja6RAhIRFT9P-bpVn4CZ0q3S-xIuPEQ54uuWNCQIAw1r60UHiLl8EawGiAM5CMqSBIwxScPQV_sbFtAVO5HP1CKL5oNYhc_1ao">
+</div>
+<span class="font-label-md text-label-md text-white">Marcus Chen</span>
+<span class="font-label-sm text-label-sm text-secondary">Detective Kael</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-transparent group-hover:border-primary-container transition-all duration-300 ring-offset-4 ring-offset-background group-hover:ring-2 ring-primary-container/20">
+<img alt="Sophia Thorne" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHPI7qKZTJAGMLamd0TPejXdnEzbWSdvbruwVdGv6XdMBTji_LpkPOYho9xY4Fgj4hLkjR60en6W4QQe6xgYc87vsWR0pDG-LPYi-xNIdNNqLgKeyKPsPz1Ga7fiCnGbtc9_QTelgVykDJxur0sbRNb8h2ob-9Mzi0jmrDS4AW6dKqTp4xQJbPw9jrFq9tZWZ7X_RBDTLPskh5aaol0r-w91rcIPvJU3yfZZWr9JQF58f77Azh8oRKL7PofxuEqnnkNkBetWTW7kE">
+</div>
+<span class="font-label-md text-label-md text-white">Sophia Thorne</span>
+<span class="font-label-sm text-label-sm text-secondary">The Oracle</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-transparent group-hover:border-primary-container transition-all duration-300 ring-offset-4 ring-offset-background group-hover:ring-2 ring-primary-container/20">
+<img alt="Julian Drax" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXmWEFnA6dHG1PFRmb0dHBErMF6Ua5vLj4V5UHjMn6ANeRFfVHw4k06tspp43HWZjGaakYSxBDX-_BDE4ufMAh-lcWNMz04YOz6mmZsDey4pArxFJ9slWN481qRgbqhU9QZts4EhRjmq_mrGH8N1ZMf3TN5e-W6bAyt4IL7_q-uswaF1SsKEcVx74ewCtdTxi1hcFMwLhPMtN5TCXf_CMHWPPiHuh72cIDnj2JMTeFULlEq-yKv05hKPKf1WaB7xtz_et1CuxJ9TU">
+</div>
+<span class="font-label-md text-label-md text-white">Julian Drax</span>
+<span class="font-label-sm text-label-sm text-secondary">Director</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-transparent group-hover:border-primary-container transition-all duration-300 ring-offset-4 ring-offset-background group-hover:ring-2 ring-primary-container/20">
+<img alt="Liam O'Connell" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwpq1k09BVS5JAwGg5Fv0SEok0Q_pohL_aox8lEriuoBYLzJ5Nc4mN1CRDvspybuzD_XU4T-zkPm7fbLHkMN-FmF2fbTu0bFXhjP998NijyrMhis1ZxMEae_DiAM0BCOFPETNjvbDtOCzW00RkycjRE7-J2f42--Z_BvndrvkHfp7Lf0pLlyYpeG9y6B0aX-lPkJMaj__H_Ft5idnLkqmvQNsVehQ-LbBgq68oTjvRWbqjumotVDVk7KhuoenH5hhVA1QvbEr0bSk">
+</div>
+<span class="font-label-md text-label-md text-white">Liam O'Connell</span>
+<span class="font-label-sm text-label-sm text-secondary">VFX Lead</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-transparent group-hover:border-primary-container transition-all duration-300 ring-offset-4 ring-offset-background group-hover:ring-2 ring-primary-container/20">
+<img alt="Nia Sharma" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP3HpSjWbyjBiK02Y-3vTdtzDcTt29ici97gY6vIsNzRbCnM-Gvy8EXID9CNY5-Tj4hERP7eoBqCVdr0thNyJqC9zCP8XD_0lyW8xYJvzCKZx32SpfZpO9jCsmt4gNP_hsPVCCwvU2OFceiclOaLzAP3LDb5H0BJRAfQ-TAvcn3Pnt2JPSaMoN59oEG18gnF6h_jft4v5P-vho21BkTTqydxdnheAzuIfO18kcOKfb5rALmiK1Hyfu3aRib_by4PP9IgmxNjhqBdg">
+</div>
+<span class="font-label-md text-label-md text-white">Nia Sharma</span>
+<span class="font-label-sm text-label-sm text-secondary">Screenwriter</span>
+</div>
+</div>
+</section>
+<!-- More Like This -->
+<section class="max-w-[1440px] mx-auto px-container-margin-desktop py-section-gap">
+<div class="flex justify-between items-end mb-10">
+<h2 class="font-headline-lg text-headline-lg text-white border-l-4 border-primary-container pl-6">More Like This</h2>
+<a class="text-primary hover:underline font-label-md text-label-md" href="#">View All Recommendations</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-gutter">
+<!-- Movie Card 1 -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container rim-light transition-all duration-500 hover:scale-105">
+<img alt="Rec Movie 1" class="w-full aspect-[2/3] object-cover" data-alt="A dark, atmospheric movie poster of a silhouette standing on a lonely bridge during a heavy rainfall. The aesthetic is film-noir inspired with deep shadows and sharp streetlighting highlights. Professional cinema curation styling with a heavy emphasis on moody atmosphere and cool color tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf9ADVtEtvS6RHzNO9VcXoAA5FMzS1cq_guDtm-_OOTQJ4lrxQ2ANmDkm3Z7b-jfdSFukRjCroJJ0zAnLGXav1xK1dbcRkSc1lk-LnW9zx3FDkerKpIzk6PHegPT5lwWZfldY0KBu5BH36-PrpYixd3Am2MlJ5rkW7hjqRRKUut5cv-DjaujoFCLG931Srg1jvCXdaI-RJrHznyD7dqjKfXNTt9J15IQlM1ZTVwNDyc3nbpZLYt5D-bU7a91NwAk4ZRZ0me6nV4pk">
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+<h3 class="font-label-md text-label-md text-white mb-2">The Aftermath</h3>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-white font-label-sm text-label-sm">8.2</span>
+</div>
+</div>
+</div>
+<!-- Movie Card 2 -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container rim-light transition-all duration-500 hover:scale-105">
+<img alt="Rec Movie 2" class="w-full aspect-[2/3] object-cover" data-alt="A vintage-inspired cinema poster featuring an abstract arrangement of film reels and projector beams. The color palette is composed of warm ambers and deep charcoals. The lighting mimics a traditional darkroom with soft glowing edges and high textural detail, fitting the professional CineCurate brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbAVi5gwjvWiNlNxMrgKH9rJD71uOYixFaHjdxYH-xqR_tfOww0vLV-gbeBY3FaGofWK_ZFNeT1qd3ZlwdLqCbrVQOM2Rif86JX0d59VbDs2p2lInBqiHGF41fomV5lAluS4eYlo_Y44g-oETLNZesQlY5NsZMoBeW0BUlw3u93Jn80uBiT5HRa0Lyhl_VMQyzTYe9bipNsIM3G-7layKC6AvqwDeE9JObnuy25g2P-GY-k_WXnnjRPJMsqk8HMzJ2T69i13i99L0">
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+<h3 class="font-label-md text-label-md text-white mb-2">Echoes of Time</h3>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-white font-label-sm text-label-sm">7.9</span>
+</div>
+</div>
+</div>
+<!-- Movie Card 3 -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container rim-light transition-all duration-500 hover:scale-105">
+<img alt="Rec Movie 3" class="w-full aspect-[2/3] object-cover" data-alt="A cinematic scene of a desert landscape under a dual sun setting. The color palette is dominated by oranges, pinks, and deep purples. The visual style is expansive and epic, utilizing wide-angle composition and soft volumetric lighting to create a feeling of professional science fiction storytelling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzDMsSBoN7dwoipnMHGuxwAKCzJl-YyCpKN_xF8qrQW-iX1hgRC2u4n3cvsme8a9yzCbFEQKE4GzaE4qd7Dvt2MF1Lh8nNK9PE0g8shBBldmUzbI5verYzv9xr71ixhgThhCq-cndziBsHKQi6hbrNNkBnIsSZuajHESS_p8KfNK6YtrDCfpm1F8ocq-xk1EhksRjTPN8ifdQzbpKrox6wl3ARnYB_SBi9JfufY0O5TvXyP6R-HuqoS2JnyFXhCkBHA384dYUV0F0">
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+<h3 class="font-label-md text-label-md text-white mb-2">Solar Winds</h3>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-white font-label-sm text-label-sm">8.5</span>
+</div>
+</div>
+</div>
+<!-- Movie Card 4 -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container rim-light transition-all duration-500 hover:scale-105">
+<img alt="Rec Movie 4" class="w-full aspect-[2/3] object-cover" data-alt="A stylized portrait of a futuristic astronaut looking through a fogged-up helmet visor. Reflections of a nebula are visible on the glass. The color scheme is a sophisticated mix of deep blacks and electric blues. The lighting is ethereal and soft, emphasizing a sense of cinematic wonder and premium production." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6DTXqSeMZkhFDDPItSrZ4C2dxo9dpK5buAtOMLnWqXxHvDmT2QWbUWKJHtdAO6TTG8WE-TWWAoy6vEbRK4iLiXsLs2kmFmta8ZVtfVQv3shpltEbg30f_3Evue_l8zFK4QUKUsw1ZW03rmBBnJRNQKb_ta9WRJGJ3lEtgS4XwTD7Q19W64RoBlfcvokTvk2QehuIXL6fL2BpFanQpQFlePKxFGlMrdCAUvsy0WD-sfxcD3QH__Lj0mreiqzjnEsVrflt2lEBtzxM">
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+<h3 class="font-label-md text-label-md text-white mb-2">Void Walker</h3>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-white font-label-sm text-label-sm">8.1</span>
+</div>
+</div>
+</div>
+<!-- Movie Card 5 -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container rim-light transition-all duration-500 hover:scale-105">
+<img alt="Rec Movie 5" class="w-full aspect-[2/3] object-cover" data-alt="A minimalist architectural shot of a brutalist building facade at twilight. Shadows are long and dramatic, creating a rhythmic pattern of light and dark. The aesthetic is clean and modern, relying on a monochromatic palette of greys and blacks with a single red light in one window for high-impact visual storytelling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjyHRfMRZack4R-BKTB3IcbMNuAh_60-ZqMKwbdmVfaWCNMrU9fVUyOgzXC4h6e50B4bHzgs-bDQucAedwQtIQpnYIRUfawOyIQku9tIUq-1HguVmPsW--vBpXajAgQ0PqPxzSVl1CkSr7KDMXici4lK2xntU8QBYOJEiIuiK-AuozU69QVFNzahu8Cc2AbyYsjnchUv294FqZppIJqZdCnuvmyi0QoWKBViFvJwks5HA1BRa7U5qO__UbKutdrLYKGrjzirsfVbc">
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+<h3 class="font-label-md text-label-md text-white mb-2">The Construct</h3>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-white font-label-sm text-label-sm">9.0</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviews Section -->
+<section class="max-w-[1440px] mx-auto px-container-margin-desktop py-section-gap">
+<div class="bg-surface-container rounded-2xl p-10 rim-light">
+<div class="flex flex-col lg:flex-row gap-16">
+<!-- Review Summary -->
+<div class="lg:w-1/3">
+<h2 class="font-headline-lg text-headline-lg text-white mb-6">User Reviews</h2>
+<div class="flex items-center gap-4 mb-8">
+<div class="text-6xl font-bold text-white">4.8</div>
+<div>
+<div class="flex text-tertiary mb-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0.8;">star</span>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">Based on 12,402 ratings</div>
+</div>
+</div>
+<button class="w-full border-2 border-white/10 hover:bg-white/5 text-white py-4 rounded-xl font-label-md text-label-md transition-all active:scale-95" onclick="document.getElementById('review-modal').classList.remove('hidden')">
+              Write a Review
+            </button>
+</div>
+<!-- Reviews List -->
+<div class="flex-1 space-y-8">
+<div class="border-b border-white/5 pb-8">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-4">
+<img alt="Reviewer" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtuJ0qWeGB6YUQsvzGQkuG5zYV2XlOWsrnu3uOGJHjoKE46e6Cd9bUzQavLnothkuGHTDG-Al0bnaWr9T8I0L87m8zVRWo4WrdwPo0EOy_S3w1FDwxfSLNGABl4QiNhmzYa3fEvZ9iC2ah-GEn6qTzOnHV-fIXYdKhOy6683hAkYSchnieKk1AOXK1OmoyboEuasYZC9gMQwecvuPbu2CNmQjJY6vsBJa_bPKxXaVptlyEm883WPYpD5nRLb3kulGOHPhtikUFi-Y">
+<div>
+<div class="font-label-md text-label-md text-white">Oliver Bennet</div>
+<div class="font-label-sm text-label-sm text-secondary">2 days ago</div>
+</div>
+</div>
+<div class="flex text-tertiary text-sm">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                A masterpiece of visual storytelling. The cinematography in the second act is genuinely breathtaking. Neon Horizon doesn't just ask questions about identity; it forces you to live them. Easily the best sci-fi film of the decade.
+              </p>
+</div>
+<div class="border-b border-white/5 pb-8">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-4">
+<img alt="Reviewer" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC-o-fwh2wIIEaRWUw9GuvenjwCoXLYNdlU4bgoxVKFFU-2h0cOMm0INs9OWDu0KmhLA-LBMwrakRccmcKsDC-UiuQYZ_khXoylu6sCiJQTbfcTKxChu2VgU1zScYWjASYEeFDT0CDjwXD3wHKgeT81yEO3NkttxPQAkPor7f7EpOlegF71sMaWPFhcfYzOMkKbOi85b1bYLRknIa9pDiTn-JXze7Z1qb-WtzOA8d0JCK_amfyPnd8Ul9ymySbITTAaDbC26S2noQ">
+<div>
+<div class="font-label-md text-label-md text-white">Sarah Jenkins</div>
+<div class="font-label-sm text-label-sm text-secondary">1 week ago</div>
+</div>
+</div>
+<div class="flex text-tertiary text-sm">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Strong performances all around, especially from Elena Vance. The pacing is a bit slow in the middle, but the payoff is well worth the wait. It’s rare to see a film with this much philosophical depth today.
+              </p>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline">Show more reviews</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-section-gap border-t border-white/5">
+<div class="flex flex-col md:flex-row justify-between items-center px-container-margin-desktop gap-base max-w-[1440px] mx-auto">
+<div class="flex flex-col gap-4">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Movies Bro</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Movies Bro. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">Help Center</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm text-label-sm" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+<!-- Simple Review Modal -->
+<div class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4" id="review-modal">
+<div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="document.getElementById('review-modal').classList.add('hidden')"></div>
+<div class="relative bg-surface-container-high w-full max-w-lg rounded-2xl p-8 border border-white/10 shadow-2xl">
+<h3 class="font-headline-sm text-headline-sm text-white mb-6">Write a Review</h3>
+<div class="mb-6">
+<label class="block font-label-md text-label-md text-secondary mb-2">Rating</label>
+<div class="flex gap-2 text-tertiary">
+<span class="material-symbols-outlined cursor-pointer hover:scale-125 transition-transform" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined cursor-pointer hover:scale-125 transition-transform" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined cursor-pointer hover:scale-125 transition-transform" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined cursor-pointer hover:scale-125 transition-transform" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined cursor-pointer hover:scale-125 transition-transform" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+<div class="mb-6">
+<label class="block font-label-md text-label-md text-secondary mb-2">Your Thought</label>
+<textarea class="w-full bg-background border-white/10 rounded-xl p-4 text-white font-body-md text-body-md focus:ring-primary focus:border-primary min-h-[150px]" placeholder="Share your cinematic experience..."></textarea>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 bg-primary-container text-white py-3 rounded-lg font-label-md text-label-md active:scale-95 transition-all" onclick="document.getElementById('review-modal').classList.add('hidden')">Submit Review</button>
+<button class="flex-1 border border-white/10 text-white py-3 rounded-lg font-label-md text-label-md hover:bg-white/5 transition-all" onclick="document.getElementById('review-modal').classList.add('hidden')">Cancel</button>
+</div>
+</div>
+</div>
+<script>
+    // Atmospheric mouse parallax effect for hero still
+    const hero = document.querySelector('section.relative');
+    const heroBg = hero.querySelector('.bg-cover');
+    
+    hero.addEventListener('mousemove', (e) => {
+      const { clientX, clientY } = e;
+      const xPos = (clientX / window.innerWidth - 0.5) * 20;
+      const yPos = (clientY / window.innerHeight - 0.5) * 20;
+      heroBg.style.transform = `scale(1.1) translate(${xPos}px, ${yPos}px)`;
+    });
+
+    // Reset transform on mouse leave
+    hero.addEventListener('mouseleave', () => {
+      heroBg.style.transform = `scale(1) translate(0, 0)`;
+      heroBg.style.transition = 'transform 0.5s ease-out';
+    });
+
+    // Active link highlighting logic
+    const navLinks = document.querySelectorAll('nav a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        navLinks.forEach(l => l.className = 'text-secondary hover:text-primary transition-colors font-label-md text-label-md');
+        e.target.className = 'text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md';
+      });
+    });
+  </script>
+
+
+</body></html>
